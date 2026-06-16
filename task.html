@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vishal | Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-deep:    #050d1a;
+      --bg-mid:     #0a1628;
+      --bg-card:    #0e1e35;
+      --accent:     #00c8f0;
+      --accent2:    #0077ff;
+      --text:       #e8edf5;
+      --muted:      #7a90b0;
+      --border:     rgba(0,200,240,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 6%;
+      background: rgba(5,13,26,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.1rem; color: var(--text);
+      letter-spacing: .02em;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: .9rem; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 100px 6% 60px;
+      background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(0,119,255,0.12) 0%, transparent 70%);
+    }
+    .hero-tag {
+      font-size: .75rem; font-weight: 600; letter-spacing: .15em;
+      color: var(--accent); text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 4.5rem);
+      font-weight: 700; line-height: 1.1;
+      margin-bottom: 14px;
+    }
+    .hero-sub {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 600; color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .hero-desc {
+      max-width: 580px; margin: 0 auto 36px;
+      color: var(--muted); font-size: 1rem;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 12px 28px; border-radius: 6px;
+      background: var(--accent); color: #050d1a;
+      font-weight: 700; font-size: .92rem;
+      text-decoration: none; transition: opacity .2s;
+    }
+    .btn-primary:hover { opacity: .85; }
+    .btn-outline {
+      padding: 12px 28px; border-radius: 6px;
+      border: 1.5px solid var(--accent); color: var(--accent);
+      font-weight: 600; font-size: .92rem;
+      text-decoration: none; transition: background .2s;
+    }
+    .btn-outline:hover { background: rgba(0,200,240,0.08); }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 6%; }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      font-weight: 700; text-align: center;
+      margin-bottom: 56px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg-mid); }
+    .about-text {
+      max-width: 720px; margin: 0 auto;
+      text-align: center; color: var(--muted);
+      font-size: 1.05rem; line-height: 1.85;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .about-text p strong { color: var(--text); }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--bg-deep); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px; max-width: 1000px; margin: 0 auto;
+    }
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px 24px;
+    }
+    .skill-card h3 {
+      font-size: .72rem; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 18px;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      background: rgba(0,200,240,0.08);
+      border: 1px solid rgba(0,200,240,0.2);
+      color: var(--text); font-size: .82rem;
+      padding: 5px 13px; border-radius: 20px;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--bg-mid); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px; max-width: 1100px; margin: 0 auto;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 30px 26px;
+      transition: border-color .25s, transform .25s;
+    }
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+    .project-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem; font-weight: 600;
+      color: var(--accent); margin-bottom: 10px;
+    }
+    .project-card p {
+      color: var(--muted); font-size: .9rem; line-height: 1.65;
+      margin-bottom: 18px;
+    }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .project-tag {
+      font-size: .75rem; padding: 3px 10px;
+      border-radius: 4px; background: rgba(0,119,255,0.15);
+      color: var(--accent); border: 1px solid rgba(0,119,255,0.25);
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg-deep); }
+    .contact-sub {
+      text-align: center; color: var(--muted);
+      margin-top: -36px; margin-bottom: 44px; font-size: .95rem;
+    }
+    .contact-cards {
+      display: flex; flex-wrap: wrap; gap: 20px;
+      justify-content: center; max-width: 700px; margin: 0 auto;
+    }
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 26px 32px;
+      text-align: center; min-width: 200px; flex: 1;
+      text-decoration: none;
+      transition: border-color .2s, transform .2s;
+    }
+    .contact-card:hover {
+      border-color: var(--accent); transform: translateY(-3px);
+    }
+    .contact-card .cc-label {
+      font-size: .72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .1em;
+      color: var(--accent); margin-bottom: 8px;
+    }
+    .contact-card .cc-val {
+      font-size: .88rem; color: var(--text); word-break: break-all;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 28px 6%;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: .82rem;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .nav-links { gap: 18px; }
+      .hero-btns { flex-direction: column; align-items: center; }
+      .contact-cards { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Vishal</span>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <p class="hero-tag">Website Developer &bull; AI &amp; Data Science</p>
+  <h1 class="hero-name">Vishal</h1>
+  <p class="hero-sub">Aspiring Web Developer</p>
+  <p class="hero-desc">Turning ideas into clean, functional websites — built from scratch with HTML, CSS, and JavaScript.</p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn-primary">View Projects</a>
+    <a href="#contact" class="btn-outline">Contact Me</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <div class="about-text reveal">
+    <p>I'm <strong>Vishal</strong>, an <strong>AI &amp; Data Science (AIDS)</strong> student and aspiring web developer with a passion for crafting clean, purposeful websites from the ground up.</p>
+    <p>My approach is simple: every idea deserves a well-built digital form. Using <strong>HTML, CSS, and JavaScript</strong>, I turn concepts into responsive, user-friendly web experiences — no shortcuts, no templates, just clean code.</p>
+    <p>I'm currently strengthening my fundamentals in web development alongside my AI &amp; Data Science studies, building a strong foundation for a career at the intersection of <strong>web technology and intelligent systems</strong>.</p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <h3>Technical Skills</h3>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Git &amp; GitHub</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <h3>Currently Learning</h3>
+      <div class="tags">
+        <span class="tag">React.js</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">Responsive Design</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <h3>Tools &amp; Platforms</h3>
+      <div class="tags">
+        <span class="tag">VS Code</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">Chrome DevTools</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <h3>Soft Skills</h3>
+      <div class="tags">
+        <span class="tag">Problem Solving</span>
+        <span class="tag">Adaptability</span>
+        <span class="tag">Quick Learning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <h3>Personal Portfolio Website</h3>
+      <p>A responsive personal portfolio website built entirely from scratch using HTML, CSS, and JavaScript — showcasing projects, skills, and contact information with a clean dark-themed UI.</p>
+      <div class="project-tags">
+        <span class="project-tag">HTML</span>
+        <span class="project-tag">CSS</span>
+        <span class="project-tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <h3>To-Do List App</h3>
+      <p>A minimal, interactive task management application with add, complete, and delete functionality. Built with vanilla JavaScript and localStorage so tasks persist across sessions.</p>
+      <div class="project-tags">
+        <span class="project-tag">HTML</span>
+        <span class="project-tag">CSS</span>
+        <span class="project-tag">JavaScript</span>
+        <span class="project-tag">localStorage</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <h3>Weather App UI</h3>
+      <p>A weather dashboard UI that fetches real-time weather data using a public API and displays temperature, humidity, and conditions for any searched city with a clean, card-based layout.</p>
+      <div class="project-tags">
+        <span class="project-tag">HTML</span>
+        <span class="project-tag">CSS</span>
+        <span class="project-tag">JavaScript</span>
+        <span class="project-tag">REST API</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="section-title">Contact Me</h2>
+  <p class="contact-sub">Open to learning opportunities, collaborations, and web development discussions.</p>
+  <div class="contact-cards">
+    <a href="mailto:vishalgopal180520@gmail.com" class="contact-card">
+      <p class="cc-label">Email</p>
+      <p class="cc-val">vishalgopal180520@gmail.com</p>
+    </a>
+    <a href="https://www.linkedin.com/in/vishal0618" target="_blank" class="contact-card">
+      <p class="cc-label">LinkedIn</p>
+      <p class="cc-val">linkedin.com/in/vishal0618</p>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 Vishal. Built with HTML, CSS &amp; JavaScript.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.15 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
